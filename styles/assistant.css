@@ -1,0 +1,93 @@
+/* Помощник «Студии» не участвует в вёрстке и печати листа. */
+#st-chat { display:none; }
+@media screen {
+  :root[data-style=studio]:not(.mdoc-on):not(:has(.modal-back,dialog[open],:fullscreen)) #st-chat {
+    display:flex; flex-direction:column-reverse; gap:13px; align-items:flex-end;
+    position:fixed; z-index:28; right:22px; bottom:20px; pointer-events:none; font:14px/1.45 var(--f-body);
+    color:var(--fg); --sc-blue:var(--blue,#1266df);
+    --sc-grad:var(--shine,linear-gradient(125deg,#0d84f9,#2348df));
+    --sc-stroke:light-dark(#14294116,#ffffff19);
+    --sc-paper:light-dark(#f8faffef,#191e29f0);
+    & > * { pointer-events:auto; }
+    & button { background:none; border:0; color:inherit; font:inherit; cursor:pointer; padding:0; }
+    & button:disabled { cursor:default; }
+    & svg { flex:none; width:19px; height:19px; }
+    & button:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+    & #st-chat-launch, & .sc-orb {
+      position:relative; isolation:isolate; display:grid; place-items:center;
+      width:50px; height:50px; border-radius:50%; color:white;
+      background:radial-gradient(ellipse at 38% 0%,#72e8ff, transparent 53%),
+        linear-gradient(140deg,#0777fc 22%,#2743e5 59%,#ad4fff);
+      box-shadow:inset 0 1px 2px #ffffffcc, inset 0 -3px 4px #220fab3b,
+        0 6px 21px #0e4abe39, 0 1px 2px #132a4d14;
+    }
+    & #st-chat-launch svg {width:27px;height:27px;}
+    & #st-chat-launch[aria-expanded=true] {width:38px; height:38px; background:var(--sheet); color:var(--muted); box-shadow:0 3px 14px #0c193921;}
+    & #st-chat-launch[aria-expanded=true] svg {display:none;}
+    & #st-chat-launch[aria-expanded=true]::after {
+      content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);
+    }
+    & #st-chat-panel:not([hidden]) {
+      display:flex;flex-direction:column; width:min(366px,calc(100vw - 32px)); max-height:min(575px,calc(100dvh - 155px));
+      border-radius:25px; border:1px solid light-dark(#fff,#ffffff29);
+      background:radial-gradient(ellipse 75% 200px at 10% -15%,var(--accent-soft),transparent),var(--sc-paper);
+      box-shadow:0 20px 70px -8px #081e4538,0 3px 9px #0c224814,inset 0 1px 0 #ffffff35;
+      backdrop-filter:blur(32px) saturate(155%); overflow:hidden; transform-origin:94% 100%;
+    }
+    & header {display:flex;align-items:center;gap:6px;padding:17px 16px 15px 19px;border-bottom:1px solid var(--sc-stroke);}
+    & .sc-orb {width:36px;height:36px;margin-right:5px;}
+    & header div {margin-right:auto;}
+    & header strong, & header small {display:block;}
+    & header strong {font:650 17px/1.25 var(--f-disp);letter-spacing:-.02em;}
+    & header small, & footer {font-size:12px; color:var(--muted);}
+    & header button {display:grid;place-items:center; width:30px; height:30px; border-radius:50%;color:var(--muted);}
+    & header button:hover {background:var(--sheet);color:var(--accent);}
+    & #st-chat-log {padding:17px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:92px;}
+    & #st-chat-log > :is(.sc-bot,.sc-me) {
+      white-space:pre-wrap; overflow-wrap:anywhere; width:fit-content; max-width:94%; padding:11px 14px;
+      border-radius:17px 17px 17px 5px; background:var(--sheet); box-shadow:0 1px 4px #0618380a;
+    }
+    & #st-chat-log > * + * {margin-top:11px;}
+    & #st-chat-log > .sc-me {background:var(--sc-grad);color:white;margin-left:auto;border-radius:17px 17px 5px;}
+    & .sc-options {display:flex;flex-wrap:wrap;gap:7px;}
+    & .sc-options button {
+      font-size:13px;font-weight:550;line-height:1.35; padding:8px 12px; border-radius:20px; text-align:left;
+      background:var(--accent-soft); color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);
+    }
+    & .sc-options button:hover {border-color:var(--accent);}
+    & .sc-options button.sc-primary {background:var(--sc-grad);color:white;padding-inline:16px;}
+    & form {
+      display:flex;align-items:flex-end;gap:7px;padding:7px 7px 7px 14px;margin:0 14px;
+      box-shadow:0 1px 4px #08182f08; background:var(--sheet); border:1px solid var(--sc-stroke); border-radius:19px;
+    }
+    & form:focus-within {border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);}
+    & #st-chat-input {
+      flex:1;min-width:0;min-height:34px;max-height:90px;resize:none; border:0;background:none;color:var(--fg);
+      font:14px/20px var(--f-body);padding:7px 0;outline:none;overflow:auto;scrollbar-width:thin;
+    }
+    & #st-chat-input::placeholder {color:var(--muted);}
+    & form button {flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sc-grad);color:white;}
+    & form button:disabled {background:var(--sheet-2);color:var(--muted);}
+    & footer {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:13px 18px 16px;flex-wrap:wrap;}
+    & footer button, & footer label {display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;}
+    & footer button {color:var(--accent);font-weight:550;}
+    & footer button:hover {text-decoration:underline;}
+    & footer svg {width:15px;height:15px;}
+    & footer input {width:14px;height:14px;accent-color:var(--accent);margin:0;}
+    @media(prefers-reduced-motion:no-preference) {
+      & #st-chat-launch {animation:sc-appear .6s .35s cubic-bezier(.15,1.35,.35,1) backwards;}
+      & button {transition:scale .22s ease, box-shadow .22s ease, background-color .22s ease;}
+      & button:active {scale:.95;}
+      & #st-chat-launch:hover {scale:1.08;}
+      & #st-chat-launch:hover svg, & #st-chat-reset:hover svg {animation:sc-twirl .68s cubic-bezier(.2,.8,.2,1);}
+      & #st-chat-panel:not([hidden]) {animation:sc-appear .39s cubic-bezier(.16,1,.25,1) backwards;}
+      & #st-chat-log > div {animation:sc-in .26s ease-out backwards;}
+      & .sc-options button:hover {scale:1.025;}
+      & form button:not(:disabled) svg {animation:sc-in .23s ease;}
+    }
+  }
+  :root[data-style=studio]:not(.mdoc-on) .st-up {bottom:85px;}
+}
+@keyframes sc-appear {from {opacity:0; transform:translateY(15px) scale(.91);}}
+@keyframes sc-in {from {opacity:0; transform:translateY(5px);}}
+@keyframes sc-twirl {to {transform:rotate(360deg);}}
