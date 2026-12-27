@@ -262,7 +262,7 @@
       var t = tabOf(); if (t === last) return;
       var first = last === null; last = t;
       var sh = main.querySelector('.sheet');
-      if (first || !sh || calm()) return;
+      if (first || !sh || calm() || curStyle === 'studio') return;
       sh.classList.remove('sheet-in'); void sh.offsetWidth; sh.classList.add('sheet-in');
     }).observe(main, { childList: true });
   }

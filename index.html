@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/suite.js?v=1a98d8a780"></script>
+<script src="js/suite.js?v=10712d75f6"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a222b'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%235fa8ef'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%23ad97f0'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%234fc3ae'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-dasharray='2.4 2'/%3E%3C/svg%3E">
 <style>
 /* Хаб утилит. Та же система, что в утилитах (шапка, лист, штамп, шрифты), но нейтральная графитовая палитра:
@@ -200,7 +200,7 @@ html { -webkit-tap-highlight-color: transparent; }
   .card:hover, .card:active { transform: none; }
 }
 </style>
-<link rel="stylesheet" href="styles/studio.css?v=4957945b97">
+<link rel="stylesheet" href="styles/studio.css?v=4e62d1ac1b">
 </head>
 <body>
 <header class="top">
@@ -219,6 +219,9 @@ html { -webkit-tap-highlight-color: transparent; }
       <input id="find-app" type="search" autocomplete="off" placeholder="Найти утилиту" aria-label="Найти утилиту" aria-controls="apps-list" aria-keyshortcuts="Control+K Meta+K">
       <kbd>Ctrl K</kbd>
     </label>
+    <button class="studio-only help icon-btn" aria-label="Как пользоваться" title="Как пользоваться" type="button" aria-haspopup="dialog" aria-controls="guide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2c-1.6 1.2-2 1.5-2 3m0 3v.1"/></svg>
+    </button>
     <button class="icon-btn" id="style" aria-label="Стиль оформления" title="Стиль оформления"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.4 6.4 0 0 0 0 12.8c.9 0 1.3-.5 1.3-1.1 0-.7-.6-.9-.6-1.6 0-.6.5-1 1.1-1h1.6a3.2 3.2 0 0 0 3.2-3.2C14.6 4.3 11.6 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="4.9" cy="7.4" r="1.1" fill="currentColor"/><circle cx="7.2" cy="4.6" r="1.1" fill="currentColor"/><circle cx="10.6" cy="5.4" r="1.1" fill="currentColor"/></svg></button>
     <button class="icon-btn" id="theme" aria-label="Переключить тему"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13z" fill="currentColor"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
   </div>
@@ -228,10 +231,11 @@ html { -webkit-tap-highlight-color: transparent; }
   <div class="intro">
     <div class="eyebrow">Выберите утилиту</div>
     <h1><span class="classic">Расчёт по вашему варианту</span><span class="studio-only">Расчётные утилиты</span></h1>
-    <button class="studio-only help" type="button" aria-haspopup="dialog" aria-controls="guide">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2c-1.6 1.2-2 1.5-2 3m0 3v.1"/></svg>
-      Как пользоваться
-    </button>
+    <div class="studio-only filters" role="group" aria-label="Показать утилиты">
+      <button type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button type="button" data-filter="pinned" aria-pressed="false">Закреплённые</button>
+      <button type="button" data-filter="recent" aria-pressed="false">Недавние</button>
+    </div>
     <p class="lead">Выберите работу и укажите номер варианта. Утилита рассчитает параметры, покажет формулы с подстановкой и подготовит отчёт Word. Все расчёты выполняются в браузере.</p>
   </div>
 
@@ -307,7 +311,7 @@ html { -webkit-tap-highlight-color: transparent; }
     <div>
       <div class="eyebrow">Во всех утилитах</div>
       <h2 id="same-h">Как пользоваться</h2>
-      <p>Откройте нужную утилиту. Если вы уже работали в ней, на карточке появится кнопка «Продолжить».</p>
+      <p>Закрепите нужную утилиту кнопкой в углу карточки. В «Недавних» последняя сохранённая работа будет первой.</p>
       <ol>
         <li><span>Выберите <b>вариант</b> или номер по списку вверху справа. Результаты обновятся автоматически.</span></li>
         <li><span><b>Верхняя панель</b> позволяет открыть методичку, скопировать ссылку на расчёт, сменить оформление и перейти в другую утилиту.</span></li>
@@ -352,6 +356,7 @@ html { -webkit-tap-highlight-color: transparent; }
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
   </button>
 </dialog>
-<script src="js/hub.js?v=b95917bf08"></script>
+<script src="js/showcase.js?v=e5cc058829"></script>
+<script src="js/hub.js?v=acb262ad03"></script>
 </body>
 </html>
