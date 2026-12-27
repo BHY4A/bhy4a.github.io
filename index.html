@@ -14,10 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/suite.js?v=2a56d55770"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jura:wght@500;600;700&display=swap">
+<script src="js/suite.js?v=1a98d8a780"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a222b'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%235fa8ef'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%23ad97f0'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%234fc3ae'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-dasharray='2.4 2'/%3E%3C/svg%3E">
 <style>
 /* Хаб утилит. Та же система, что в утилитах (шапка, лист, штамп, шрифты), но нейтральная графитовая палитра:
@@ -196,23 +193,32 @@ html { -webkit-tap-highlight-color: transparent; }
 .cards .card:nth-child(1) { animation-delay: .04s; } .cards .card:nth-child(2) { animation-delay: .08s; }
 .cards .card:nth-child(3) { animation-delay: .12s; } .cards .card:nth-child(4) { animation-delay: .16s; }
 .same { animation-delay: .2s; }
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
+.studio-only, .card[hidden] { display: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; animation-timing-function: var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   .card:hover, .card:active { transform: none; }
 }
 </style>
+<link rel="stylesheet" href="styles/studio.css?v=4957945b97">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
     <div class="brand">
+      <span class="studio-only logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+      </svg></span>
+      <div class="studio-only home-name"><b>КНИТУ</b><small>Инженерные расчёты</small></div>
       <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--fg)"/><rect x="6" y="6" width="9" height="9" rx="2" fill="#5fa8ef"/><rect x="17" y="6" width="9" height="9" rx="2" fill="#ad97f0"/><rect x="6" y="17" width="9" height="9" rx="2" fill="#4fc3ae"/><rect x="17" y="17" width="9" height="9" rx="2" fill="none" stroke="var(--sheet)" stroke-width="1.6" stroke-dasharray="2.4 2"/></svg>
       <div><b>Расчётные утилиты · КНИТУ</b><small>Лабораторные и курсовые по вариантам: расчёт, отчёты Word, файлы для MATLAB и КОМПАС-3D</small></div>
     </div>
+    <label class="studio-only find">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="find-app" type="search" autocomplete="off" placeholder="Найти утилиту" aria-label="Найти утилиту" aria-controls="apps-list" aria-keyshortcuts="Control+K Meta+K">
+      <kbd>Ctrl K</kbd>
+    </label>
     <button class="icon-btn" id="style" aria-label="Стиль оформления" title="Стиль оформления"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a6.4 6.4 0 0 0 0 12.8c.9 0 1.3-.5 1.3-1.1 0-.7-.6-.9-.6-1.6 0-.6.5-1 1.1-1h1.6a3.2 3.2 0 0 0 3.2-3.2C14.6 4.3 11.6 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="4.9" cy="7.4" r="1.1" fill="currentColor"/><circle cx="7.2" cy="4.6" r="1.1" fill="currentColor"/><circle cx="10.6" cy="5.4" r="1.1" fill="currentColor"/></svg></button>
     <button class="icon-btn" id="theme" aria-label="Переключить тему"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13z" fill="currentColor"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
   </div>
@@ -221,62 +227,93 @@ html { -webkit-tap-highlight-color: transparent; }
 <main class="wrap">
   <div class="intro">
     <div class="eyebrow">Выберите утилиту</div>
-    <h1>Расчёт по вашему варианту</h1>
-    <p class="lead">Выбираете номер варианта — утилита сразу пересчитывает всю работу по методичке, показывает каждую формулу с подстановкой и собирает отчёт Word и файлы для MATLAB или КОМПАС-3D. Всё считается в браузере, ничего не отправляется на сервер.</p>
+    <h1><span class="classic">Расчёт по вашему варианту</span><span class="studio-only">Расчётные утилиты</span></h1>
+    <button class="studio-only help" type="button" aria-haspopup="dialog" aria-controls="guide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2c-1.6 1.2-2 1.5-2 3m0 3v.1"/></svg>
+      Как пользоваться
+    </button>
+    <p class="lead">Выберите работу и укажите номер варианта. Утилита рассчитает параметры, покажет формулы с подстановкой и подготовит отчёт Word. Все расчёты выполняются в браузере.</p>
   </div>
 
   <section aria-label="Утилиты">
-    <div class="cards">
-      <a class="card sapr" href="sapr-labs/" data-app="sapr-labs">
+    <span class="studio-only" id="search-status" role="status"></span>
+    <div class="cards" id="apps-list">
+      <a class="card sapr" href="sapr-labs/" data-app="sapr-labs" data-alias="САПР" aria-labelledby="name-sapr-labs go-sapr-labs">
+        <div class="studio-only scene" aria-hidden="true">
+          <img src="sapr-labs/img/studio.webp" alt="" width="1000" height="500" decoding="async">
+        </div>
+        <div class="studio-only meta"><span>ЛР 1–6</span><span>Варианты 1–222</span></div>
         <div class="card-e">САПР · системы автоматизированного проектирования</div>
         <div class="card-h"><span class="tile"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22c4 0 4-12 8-12s4 8 7 8 3-4 7-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-          <div><b>Электропривод · ЛР 1–6</b><small>Расчёт и моделирование ЭП с регуляторами</small></div></div>
+          <div><b id="name-sapr-labs">Электропривод<span class="classic"> · ЛР 1–6</span></b><small>Расчёт и моделирование ЭП с регуляторами</small></div></div>
+        <div class="studio-only description">Выбор двигателя и датчиков, настройка регуляторов скорости и положения.</div>
         <p>Выбор двигателя, ТП и датчиков, оптимизация контура скорости, цифровые регуляторы скорости и положения.</p>
         <table class="stamp"><tr><td class="k">Варианты</td><td>1–222, табл. П.8</td></tr><tr><td class="k">Разделы</td><td>Данные + ЛР № 1–6</td></tr></table>
         <ul class="chips"><li>Отчёты Word</li><li>Скрипты MATLAB</li><li>Simulink</li><li>CoDeSys</li><li>PNG и CSV</li></ul>
-        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go">Открыть →</span></div>
+        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go" id="go-sapr-labs"><span>Открыть</span><span class="classic">→</span><svg class="studio-only" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
       </a>
-      <a class="card krrs" href="krrs-robot/" data-app="krrs-robot">
+      <a class="card krrs" href="krrs-robot/" data-app="krrs-robot" data-alias="КРРС" aria-labelledby="name-krrs-robot go-krrs-robot">
+        <div class="studio-only scene" aria-hidden="true">
+          <img src="krrs-robot/img/studio.webp" alt="" width="1000" height="500" decoding="async">
+        </div>
+        <div class="studio-only meta"><span>LQR</span><span>Варианты 1–28 и пример</span></div>
         <div class="card-e">Конструирование роботов и РТС</div>
         <div class="card-h"><span class="tile"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="5" width="10" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(8 16 20)"/><circle cx="10" cy="23" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="22" cy="23" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
-          <div><b>Робот-балансир · LQR</b><small>Модель, пространство состояний, LQR</small></div></div>
+          <div><b id="name-krrs-robot">Робот-балансир<span class="classic"> · LQR</span></b><small>Модель, пространство состояний, LQR</small></div></div>
+        <div class="studio-only description">Динамика робота, модель в Simulink и расчёт LQR-регулятора.</div>
         <p>Уравнения Лагранжа, матрицы A–D, системная модель с ШИМ и датчиками, LQR-регулятор и ответы на контрольные вопросы.</p>
         <table class="stamp"><tr><td class="k">Варианты</td><td>1–28 + пример методички</td></tr><tr><td class="k">Разделы</td><td>Данные + этапы 1–4, вопросы</td></tr></table>
-        <ul class="chips"><li>Отчёт Word</li><li>Скрипты MATLAB</li><li>Модели Simulink</li><li>PNG и CSV</li></ul>
-        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go">Открыть →</span></div>
+        <ul class="chips"><li>Отчёт Word</li><li>Скрипты MATLAB и Simulink</li><li>PNG и CSV</li></ul>
+        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go" id="go-krrs-robot"><span>Открыть</span><span class="classic">→</span><svg class="studio-only" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
       </a>
-      <a class="card op" href="op-coursework/" data-app="op-coursework">
+      <a class="card op" href="op-coursework/" data-app="op-coursework" data-alias="ОП КП" aria-labelledby="name-op-coursework go-op-coursework">
+        <div class="studio-only scene" aria-hidden="true">
+          <img src="op-coursework/img/studio-gears.webp" alt="" width="1330" height="725" decoding="async">
+        </div>
+        <div class="studio-only meta"><span>Курсовой проект</span><span>Задания 1, 3, 6</span></div>
         <div class="card-e">Основы проектирования</div>
         <div class="card-h"><span class="tile"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="17" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 10.5v-2M12 25.5v-2M5.5 17h-2M20.5 17h-2" stroke="currentColor" stroke-width="2"/></svg></span>
-          <div><b>Основы проектирования · КП</b><small>Расчёт привода и файлы для КОМПАС-3D</small></div></div>
-        <p>Курсовой проект: двигатель, передачи, валы, подшипники, шпонки, муфта; чертежи и пояснительная записка.</p>
+          <div><b id="name-op-coursework">Основы проектирования<span class="classic"> · КП</span></b><small>Расчёт привода и файлы для КОМПАС-3D</small></div></div>
+        <div class="studio-only description">Расчёт привода, чертежи и 3D‑модели для КОМПАС‑3D.</div>
+        <p>Подбор двигателя, расчёт передач, валов, подшипников, шпонок и муфты. Чертежи и пояснительная записка.</p>
         <table class="stamp"><tr><td class="k">Варианты</td><td>№ 1–26 по списку (задания 1, 3, 6)</td></tr><tr><td class="k">Разделы</td><td>Данные + разделы 1–6, КОМПАС</td></tr></table>
-        <ul class="chips"><li>Записка Word</li><li>Макросы КОМПАС-3D</li><li>Чертежи</li><li>DXF</li></ul>
-        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go">Открыть →</span></div>
+        <ul class="chips"><li>Записка Word</li><li>Макросы КОМПАС-3D</li><li>Чертежи</li><li>Контуры DXF</li></ul>
+        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go" id="go-op-coursework"><span>Открыть</span><span class="classic">→</span><svg class="studio-only" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
       </a>
-      <a class="card eco" href="eco-pdv/" data-app="eco-pdv">
+      <a class="card eco" href="eco-pdv/" data-app="eco-pdv" data-alias="ПДВ" aria-labelledby="name-eco-pdv go-eco-pdv">
+        <div class="studio-only scene" aria-hidden="true">
+          <img src="eco-pdv/img/studio.webp" alt="" width="1000" height="500" decoding="async">
+        </div>
+        <div class="studio-only meta"><span>Задачи 1.1–1.4, 1.7, 2.4</span><span>Варианты 1–22</span></div>
         <div class="card-e">Промышленная экология</div>
         <div class="card-h"><span class="tile"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 27V15h5v12M18 27v-7l6 3v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.6" cy="7" r="2.9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="23.6" cy="5.4" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span>
-          <div><b>Промышленная экология · ПДВ</b><small>Задачи 1.1–1.8: выбросы, ПДВ, ущерб</small></div></div>
-        <p>Задачи 1.1–1.8: приземные концентрации и нормативы ПДВ, фактический выброс, продукты сгорания топлива в ДВС, загазованность у автодороги, экономический ущерб по зонам загрязнения, укрупнённая оценка ущерба и эффект от очистки.</p>
-        <table class="stamp"><tr><td class="k">Варианты</td><td>1–22, табл. 1.2–1.19</td></tr><tr><td class="k">Разделы</td><td>Данные + этапы 1–3, сводка</td></tr></table>
-        <ul class="chips"><li>Отчёт Word</li><li>Графики C(x)</li><li>Сводка по вариантам</li><li>CSV</li></ul>
-        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go">Открыть →</span></div>
+          <div><b id="name-eco-pdv">Промышленная экология<span class="classic"> · ПДВ</span></b><small>Задачи 1.1–1.4, 1.7 и 2.4</small></div></div>
+        <div class="studio-only description">Рассеивание выбросов, нормативы ПДВ, ущерб и очистка сточных вод.</div>
+        <p>Концентрации загрязняющих веществ, нормативы ПДВ, продукты сгорания, ущерб от загрязнения воздуха и эффективность очистки сточных вод.</p>
+        <table class="stamp"><tr><td class="k">Варианты</td><td>1–22 для каждой задачи</td></tr><tr><td class="k">Разделы</td><td>Данные + этапы 1–3, сводка</td></tr></table>
+        <ul class="chips"><li>Отчёт Word</li><li>Графики</li><li>Сводка по вариантам</li><li>CSV</li></ul>
+        <div class="card-f"><span class="last" data-last>Ещё не открывали</span><span class="go" id="go-eco-pdv"><span>Открыть</span><span class="classic">→</span><svg class="studio-only" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div>
       </a>
     </div>
   </section>
 
+  <div id="no-results" hidden>
+    <h2>Ничего не найдено</h2>
+    <p>Попробуйте название дисциплины или формат файла.</p>
+    <button type="button">Сбросить поиск</button>
+  </div>
+  <div id="guide-place"></div>
   <section class="same" aria-labelledby="same-h">
     <div>
       <div class="eyebrow">Во всех утилитах</div>
-      <h2 id="same-h">Одинаковое устройство</h2>
-      <p>Освоили одну — в остальных всё на тех же местах. Утилиты различаются только цветом.</p>
+      <h2 id="same-h">Как пользоваться</h2>
+      <p>Откройте нужную утилиту. Если вы уже работали в ней, на карточке появится кнопка «Продолжить».</p>
       <ol>
-        <li><span><b>Вариант</b> — вверху справа: стрелки ‹ › или список; всё пересчитывается сразу.</span></li>
-        <li><span><b>Кнопки шапки</b> — ссылка на этот расчёт, светлая/тёмная тема, переход в другую утилиту.</span></li>
-        <li><span><b>Этапы работы</b> — колонка слева; под открытым этапом — его разделы. На телефоне — строка вкладок и кнопка «Разделы».</span></li>
-        <li><span><b>Лист со штампом</b> — расчёт с формулами; любую формулу можно скопировать в Word.</span></li>
-        <li><span><b>Исходные данные</b> — всегда первая вкладка: параметры → методика → отчёт и файлы → сохранения.</span></li>
+        <li><span>Выберите <b>вариант</b> или номер по списку вверху справа. Результаты обновятся автоматически.</span></li>
+        <li><span><b>Верхняя панель</b> позволяет открыть методичку, скопировать ссылку на расчёт, сменить оформление и перейти в другую утилиту.</span></li>
+        <li><span><b>Этапы работы</b> находятся слева. Для поиска по разделам и полям в «Студии» нажмите Ctrl + K.</span></li>
+        <li><span><b>Формулы</b> можно скопировать с листа расчёта и вставить в Word.</span></li>
+        <li><span>В разделе <b>«Исходные данные»</b> можно изменить параметры, скачать отчёт и открыть сохранённые расчёты.</span></li>
       </ol>
     </div>
     <svg class="wf" viewBox="0 0 360 230" role="img" aria-label="Схема интерфейса утилиты с пронумерованными зонами">
@@ -306,46 +343,15 @@ html { -webkit-tap-highlight-color: transparent; }
     </svg>
   </section>
 </main>
-<footer class="foot">Сохранения и настройки хранятся только в этом браузере. Тема (светлая/тёмная) общая для всех утилит.</footer>
-
-<script>
-(function () {
-  'use strict';
-  /* последний расчёт в каждой утилите — из её автосохранения (все утилиты на одном домене) */
-  var READ = {
-    'sapr-labs': function (a) { return a.P && a.P.variant ? 'вариант ' + a.P.variant : ''; },
-    'krrs-robot': function (a) { return a.P ? (a.P.variant ? 'вариант ' + a.P.variant : 'пример методички') : ''; },
-    'op-coursework': function (a) { return a.P && a.P.listNo ? '№ ' + a.P.listNo + ' (зад. ' + a.P.task + ', вар. ' + a.P.v + ')' : ''; },
-    'eco-pdv': function (a) { return a.P && a.P.variant ? 'задача 1.' + (+a.P.task >= 1 && +a.P.task <= 8 ? +a.P.task : 1) + ', вариант ' + a.P.variant : ''; }
-  };
-  var KEY = { 'sapr-labs': 'ep-autosave', 'krrs-robot': 'rb-autosave', 'op-coursework': 'op-autosave', 'eco-pdv': 'eco-autosave' };
-  function when(t) {
-    var d = new Date(t), now = new Date(), p = function (x) { return String(x).padStart(2, '0'); };
-    var hm = p(d.getHours()) + ':' + p(d.getMinutes());
-    var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    if (day === 0) return 'сегодня, ' + hm;
-    if (day === 864e5) return 'вчера, ' + hm;
-    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
-  }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  Array.prototype.forEach.call(document.querySelectorAll('.card[data-app]'), function (c) {
-    var id = c.getAttribute('data-app'), a = null;
-    try { a = JSON.parse(localStorage.getItem(KEY[id]) || 'null'); } catch (e) { a = null; }
-    if (!a || !a.at) return;
-    var what = READ[id](a); if (!what) return;
-    var el = c.querySelector('[data-last]');
-    el.innerHTML = 'Продолжить: <b>' + esc(what) + '</b> · ' + when(a.at);
-    c.querySelector('.go').textContent = 'Продолжить →';
-  });
-  /* тема — общий ключ с утилитами */
-  document.getElementById('theme').onclick = function () {
-    var r = document.documentElement;
-    var cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var nx = cur === 'dark' ? 'light' : 'dark';
-    r.setAttribute('data-theme', nx);
-    try { localStorage.setItem((window.SUITE && SUITE.KEY) || 'suite-theme', nx); } catch (e) { /* ignore */ }
-  };
-})();
-</script>
+<footer class="foot">
+  <svg class="studio-only" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+  <span>Расчёты сохраняются в этом браузере. Оформление общее для всех утилит.</span>
+</footer>
+<dialog id="guide" aria-labelledby="same-h">
+  <button type="button" class="icon-btn" aria-label="Закрыть">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+  </button>
+</dialog>
+<script src="js/hub.js?v=b95917bf08"></script>
 </body>
 </html>

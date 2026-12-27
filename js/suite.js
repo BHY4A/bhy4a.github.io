@@ -2,11 +2,11 @@
  *  1) тема — одна на все утилиты и хаб (ключ suite-theme), ставится до отрисовки страницы, без мигания;
  *  2) меню «Утилиты» в шапке (кнопка #apps) — переход между утилитами и на хаб;
  *  3) доступность, одинаковая везде: прокручиваемые области (длинные формулы, таблицы) получают фокус с клавиатуры,
- *     окна (.modal-back) удерживают фокус внутри и закрываются клавишей Esc (как кнопкой без акцента);
+ *     модальные окна и просмотр чертежей удерживают фокус внутри и закрываются клавишей Esc;
  *  4) сохранение файлов SUITE.save(name, blob): на обычном сайте — скачивание; внутри артефакта claude.ai —
  *     через окно подтверждения (возможность downloads), т.к. там страница не может скачивать сама;
  *  5) стиль оформления — один на все утилиты и хаб (ключ suite-style, атрибут data-style у <html>).
- *     Стилей два: «Журнал» — исходный, полностью описан в suite.css и ни от чего не зависит; «Лазурь» — пакет
+ *     «Журнал» — исходный, полностью описан в suite.css и ни от чего не зависит; «Лазурь» — пакет
  *     в общем файле styles/styles.css репозитория хаба; файл и шрифты подгружаются только когда она выбрана;
  *  6) плавность: окна и меню открываются и закрываются с короткой анимацией, смена вкладки, темы и стиля —
  *     мягкий переход (View Transitions, где браузер умеет); при prefers-reduced-motion всё мгновенно.
@@ -29,7 +29,11 @@
   function calm() { return !!(RM && RM.matches); }
   function morph(fn) {
     if (!document.startViewTransition || calm() || document.visibilityState === 'hidden') { fn(); return; }
-    try { document.startViewTransition(fn); } catch (e) { fn(); }
+    try {
+      var transition = document.startViewTransition(fn);
+      // Браузер может отменить снимок при быстром переходе или скрытии вкладки.
+      transition.ready.catch(function () {});
+    } catch (e) { fn(); }
   }
   /* кнопка темы в каждой утилите и в хабе назначается через onclick — переключение заворачивается в переход */
   document.addEventListener('click', function (e) {
@@ -42,19 +46,31 @@
   /* ---------- стиль оформления ---------- */
   var SKEY = 'suite-style', SVER = '210be86835';
   var STYLES = [
-    { id: 'journal', name: 'Журнал', sw: 'linear-gradient(135deg,#fbfcfd 0 56%,#dfe5ea 56%)' },
+    { id: 'journal', name: 'Журнал', sw: 'linear-gradient(135deg,#fbfcfd 0 56%,#dfe5ea 56%)',
+      fonts: 'IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jura:wght@500;600;700' },
     { id: 'azure', name: 'Лазурь', fonts: 'PT+Mono&family=PT+Sans:ital,wght@0,400;0,700;1,400',
       sw: 'radial-gradient(circle at 32% 30%,#fff 0 9%,rgba(255,255,255,.3) 13%,transparent 15%),linear-gradient(180deg,#1f7fd6,#9fd4f6 62%,#f2fbff)' }
   ];
+  var preview = new URLSearchParams(location.search).get('style');
+  STYLES.unshift({ id: 'studio', name: 'Студия', sw: 'linear-gradient(135deg,#eff6ff 30%,#afccfb 54%,#3487ff 55%,#0052c2)' });
   var BYID = {}; STYLES.forEach(function (s) { BYID[s.id] = s; });
   var STY_HREF = (cur === 'hub' ? '' : '../') + 'styles/styles.css?v=' + SVER;
   function fontHref(s) { return 'https://fonts.googleapis.com/css2?family=' + s.fonts + '&display=swap'; }
-  var curStyle = 'journal';
-  try { var ss = localStorage.getItem(SKEY); if (ss && BYID[ss]) curStyle = ss; } catch (e) { /* хранилище недоступно */ }
+  var curStyle = 'studio';
+  try {
+    var ss = localStorage.getItem(SKEY);
+    if (localStorage.getItem('op-style') === 'studio') {
+      localStorage.setItem(SKEY, 'studio');
+      localStorage.removeItem('op-style');
+    } else if (Object.hasOwn(BYID, ss)) curStyle = ss;
+  } catch (e) { /* хранилище недоступно */ }
+  if (Object.hasOwn(BYID, preview)) curStyle = preview;
+  else preview = null;
+  var requestedStyle = curStyle;
   root.setAttribute('data-style', curStyle);
-  if (curStyle !== 'journal' && document.readyState === 'loading') {
+  if (curStyle === 'azure' && document.readyState === 'loading') {
     // скрипт подключён в <head> без defer — стили встают до первой отрисовки, без мигания
-    document.write('<link rel="stylesheet" id="suite-styles" href="' + STY_HREF + '">' + (BYID[curStyle].fonts ? '<link rel="stylesheet" data-sfont="' + curStyle + '" href="' + fontHref(BYID[curStyle]) + '">' : ''));
+    document.write('<link rel="stylesheet" id="suite-styles" href="' + STY_HREF + '">');
   }
   function ensureLink(id, href, attr) {
     var el = document.getElementById(id) || (attr && document.querySelector('link[data-sfont="' + attr + '"]'));
@@ -62,15 +78,42 @@
     el = document.createElement('link'); el.rel = 'stylesheet'; el.href = href; if (id) el.id = id; if (attr) el.setAttribute('data-sfont', attr);
     document.head.appendChild(el); return el;
   }
-  function setStyle(id) {
-    if (!BYID[id]) return;
-    var done = function () { morph(function () { root.setAttribute('data-style', id); curStyle = id; window.dispatchEvent(new CustomEvent('suite:style', { detail: id })); }); };
-    try { localStorage.setItem(SKEY, id); } catch (e) { /* ignore */ }
-    if (BYID[id].fonts) ensureLink(null, fontHref(BYID[id]), id);
-    if (id === 'journal') { done(); return; }
+  function loadFonts(id) {
+    if (!BYID[id].fonts) return;
+    var link = ensureLink(null, fontHref(BYID[id]), id);
+    if (link) {
+      link.media = 'print';
+      link.onload = function () { link.media = 'all'; };
+    }
+  }
+  loadFonts(curStyle);
+  function setStyle(id, synced) {
+    if (!Object.hasOwn(BYID, id)) return;
+    requestedStyle = id;
+    var done = function () { morph(function () {
+      if (id !== requestedStyle) return;
+      root.setAttribute('data-style', id); curStyle = id;
+      window.dispatchEvent(new CustomEvent('suite:style', { detail: id }));
+    }); };
+    if (preview) {
+      var url = new URL(location.href); url.searchParams.delete('style');
+      history.replaceState(history.state, '', url.href); preview = false;
+    }
+    if (!synced) try { localStorage.setItem(SKEY, id); } catch (e) { /* нет доступа */ }
+    loadFonts(id);
+    if (id !== 'azure') { done(); return; }
     var l = ensureLink('suite-styles', STY_HREF);
     if (l) { l.onload = done; l.onerror = done; } else done();
   }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === SKEY && !preview) setStyle(e.newValue || 'studio', true);
+    if (e.key === KEY) {
+      if (e.newValue === 'dark' || e.newValue === 'light') root.dataset.theme = e.newValue;
+      else root.removeAttribute('data-theme');
+      window.dispatchEvent(new CustomEvent('suite:style', {detail: curStyle}));
+    }
+  });
 
   /* ---------- состав набора ---------- */
   var HUB = '../';
@@ -84,7 +127,7 @@
     { id: 'sapr-labs', name: 'Электропривод · ЛР 1–6', sub: 'Расчёт и моделирование ЭП с регуляторами', color: '#0a5aa8' },
     { id: 'krrs-robot', name: 'Робот-балансир · LQR', sub: 'Модель, пространство состояний, LQR', color: '#5a3ea8' },
     { id: 'op-coursework', name: 'Основы проектирования · КП', sub: 'Расчёт привода и файлы для КОМПАС-3D', color: '#0b6e62' },
-    { id: 'eco-pdv', name: 'Промышленная экология · ПДВ', sub: 'Задачи 1.1–1.8: выбросы, ПДВ, ущерб', color: '#557313' }
+    { id: 'eco-pdv', name: 'Промышленная экология · ПДВ', sub: 'Задачи 1.1–1.4, 1.7, 2.4: выбросы, ПДВ, ущерб, стоки', color: '#557313' }
   ];
   function icon(a, size) {
     return '<span class="suite-ic" style="--c:' + a.color + '"><svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true">' + G[a.id] + '</svg></span>';
@@ -149,6 +192,7 @@
             (on ? '<em>выбран</em>' : '') + '</button>';
         }).join('');
     }
+    window.addEventListener('suite:style', function () { if (!pop.hidden) render(); });
     render(); document.body.appendChild(pop);
     btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'style-pop');
     var items = function () { return Array.prototype.slice.call(pop.querySelectorAll('button')); };
@@ -159,7 +203,7 @@
     }
     function open(focusFirst) { render(); place(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (focusFirst) { var f = pop.querySelector('[aria-checked="true"]') || items()[0]; if (f) f.focus(); } }
     function close(back) { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); }
-    btn.addEventListener('click', function () { if (pop.hidden) open(false); else close(false); });
+    btn.addEventListener('click', function (e) { if (pop.hidden) open(e.detail === 0); else close(false); });
     btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); } });
     pop.addEventListener('click', function (e) { var b = e.target.closest('[data-style-id]'); if (!b) return; setStyle(b.getAttribute('data-style-id')); close(true); });
     pop.addEventListener('keydown', function (e) {
